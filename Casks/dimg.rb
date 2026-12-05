@@ -1,6 +1,6 @@
 cask "dimg" do
-  version "0.3.0"
-  sha256 "b075ba2bedc38340c050a2b1b8544eca9f94b69defe5ad823197c2b13f7f906c"
+  version "0.3.1"
+  sha256 "00d2a291d22201a9933ff6730c057098ed12801289f8638e75008def18773d6c"
 
   # The source lives in a private repository; installers are published from this public one.
   url "https://github.com/jonathanleivag/dimg-releases/releases/download/v#{version}/dimg-#{version}-arm64.dmg"
