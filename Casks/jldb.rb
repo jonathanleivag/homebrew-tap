@@ -1,6 +1,6 @@
 cask "jldb" do
-  version "0.2.40"
-  sha256 "467778e730a612dc3579af004268a2d205a9431187dff2b8c2c74241ae5529cb"
+  version "0.2.41"
+  sha256 "66d90958c1e547895ccb012f051c297e4a4c134e3675f569d4756c7ec54feb3d"
 
   # The source lives in a private repository; installers are published from this public one.
   url "https://github.com/jonathanleivag/jldb-releases/releases/download/v#{version}/JLDB-#{version}-arm64.dmg"
