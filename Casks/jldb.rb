@@ -1,6 +1,6 @@
 cask "jldb" do
-  version "0.2.39"
-  sha256 "1ddba6fb4216c4aa88dc64dc4b622e2aed8b5e1894b80449c2dda2d077767584"
+  version "0.2.40"
+  sha256 "467778e730a612dc3579af004268a2d205a9431187dff2b8c2c74241ae5529cb"
 
   # The source lives in a private repository; installers are published from this public one.
   url "https://github.com/jonathanleivag/jldb-releases/releases/download/v#{version}/JLDB-#{version}-arm64.dmg"
@@ -19,6 +19,12 @@ cask "jldb" do
         args:         ["-dr", "com.apple.quarantine", "/Applications/JLDB.app"],
         must_succeed: false
   end
+
+  caveats <<~EOS
+    To install the optional JLDB plugin in Orca Desktop, run:
+      orca plugin install "#{appdir}/JLDB.app/Contents/Resources/orca-plugin" --json
+    Review the requested access in Orca before approving. Open + > JLDB.
+  EOS
 
   zap trash: [
     "~/Library/Application Support/jldb",
