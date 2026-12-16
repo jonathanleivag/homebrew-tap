@@ -1,6 +1,6 @@
 cask "jldb" do
-  version "0.2.41"
-  sha256 "66d90958c1e547895ccb012f051c297e4a4c134e3675f569d4756c7ec54feb3d"
+  version "0.3.0"
+  sha256 "c140b5dc53813cf7fbaeb05cbdf904d1a0b905e0f38556e99e9918e8a7d2f589"
 
   # The source lives in a private repository; installers are published from this public one.
   url "https://github.com/jonathanleivag/jldb-releases/releases/download/v#{version}/JLDB-#{version}-arm64.dmg"
@@ -9,7 +9,7 @@ cask "jldb" do
   homepage "https://github.com/jonathanleivag/jldb-releases"
 
   depends_on arch: :arm64
-  depends_on macos: :monterey
+  depends_on macos: :ventura
 
   app "JLDB.app"
 
@@ -20,16 +20,16 @@ cask "jldb" do
         must_succeed: false
   end
 
-  caveats <<~EOS
-    To install the optional JLDB plugin in Orca Desktop, run:
-      orca plugin install "#{appdir}/JLDB.app/Contents/Resources/orca-plugin" --json
-    Review the requested access in Orca before approving. Open + > JLDB.
-  EOS
-
   zap trash: [
     "~/Library/Application Support/jldb",
     "~/Library/Application Support/JLDB",
     "~/Library/Preferences/cl.jonathanleivag.jldb.plist",
     "~/Library/Saved Application State/cl.jonathanleivag.jldb.savedState",
   ]
+
+  caveats <<~EOS
+    To install the optional JLDB plugin in Orca Desktop, run:
+      orca plugin install "#{appdir}/JLDB.app/Contents/Resources/orca-plugin" --json
+    Review the requested access in Orca before approving. Open + > JLDB.
+  EOS
 end
