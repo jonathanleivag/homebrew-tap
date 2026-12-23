@@ -1,9 +1,9 @@
 cask "dimg" do
   arch arm: "arm64", intel: "x64"
 
-  version "0.8.5"
-  sha256 arm:   "264df71cdc6cc8c69393515ab7e282d072c04fa5c7e663299d1666591432843b",
-         intel: "1f2e7e7e4017861ddd2710d9cf3b05068d3b5e6d99941f2d9e903db9a4c8c4a0"
+  version "0.9.0"
+  sha256 arm:   "43f47cbc2a97b77efda91afc776df2c4138d7a2c99df9cce47a8710c6f0a66b1",
+         intel: "a702657ea56e5560a47485ee54d316bd2d7ad8b6016aa977cf8ff7101e09f973"
 
   # The source lives in a private repository; installers are published from this public one.
   url "https://github.com/jonathanleivag/dimg-releases/releases/download/v#{version}/dimg-#{version}-#{arch}.dmg"
